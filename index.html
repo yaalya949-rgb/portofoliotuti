@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio - Nama Kamu</title>
+  <style>
+    /* ===== Gaya Sederhana ===== */
+    :root{
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --accent: #2b6cb0;
+      --text: #0f1724;
+      --muted: #6b7280;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.4;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:900px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:22px;
+      box-shadow:0 6px 18px rgba(15,23,36,0.08);
+    }
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      border-bottom:1px solid #eee;
+      padding-bottom:18px;
+      margin-bottom:18px;
+    }
+    .avatar{
+      width:96px;
+      height:96px;
+      border-radius:50%; /* tampilkan avatar sebagai lingkaran */
+      background:linear-gradient(135deg,var(--accent),#60a5fa); /* fallback jika gambar tidak ada */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:26px;
+      flex-shrink:0;
+      overflow:hidden; /* potong gambar supaya pas di dalam container */
+      position:relative;
+    }
+
+    /* gambar avatar di dalam .avatar */
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover; /* potong / isi area tanpa merusak rasio */
+      display:block;
+    }
+
+    /* teks inisial sebagai fallback jika gambar gagal dimuat */
+    .avatar .initials{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:26px;
+      user-select:none;
+    }
+    h1{margin:0;font-size:22px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 2fr;
+      gap:20px;
+      margin-top:12px;
+    }
+
+    /* section kiri (data diri) */
+    .left{
+      border-right:1px dashed #eee;
+      padding-right:18px;
+    }
+    .field{margin-bottom:10px}
+    .label{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+    .value{
+      font-size:15px;
+      background:linear-gradient(180deg,#fbfdff,#f3f9ff);
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid #f0f5ff;
+    }
+
+    /* section kanan (isi deskriptif) */
+    h2{font-size:16px;margin:0 0 8px}
+    ul{margin:8px 0 0;padding-left:18px}
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#eef6ff;
+      color:var(--accent);
+      font-size:13px;
+      margin-right:6px;
+      margin-bottom:6px;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      body{padding:16px}
+      .grid{grid-template-columns:1fr}
+      .left{border-right:none;padding-right:0;border-bottom:1px dashed #eee;padding-bottom:14px}
+      header{flex-direction:row;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="card">
+      <header>
+        <div class="avatar" title="Tutti Alawiyah">
+          <!--
+             Gambar avatar lokal (disimpan di folder yang sama) : "avatar.svg".
+             Contoh sudah termasuk file avatar.svg — ganti atau ganti src ke file lain (jpg/png)
+          -->
+          <img src="tutti.jpg" alt="Foto Tutti Alawiyah"
+               onload="this.parentElement.querySelector('.initials').style.display='none'"
+               onerror="this.style.display='none'; this.parentElement.querySelector('.initials').style.display='flex'" />
+
+          <!-- Fallback teks jika gambar tidak tersedia -->
+          <span class="initials">TA</span>
+        </div>
+        <div>
+          <h1><!-- ISI DATA DI SINI: Nama -->Tutti Alawiyah</h1>
+          <p class="lead">NPM: <!-- ISI DATA DI SINI: NPM -->25783167 • Prodi: <!-- ISI DATA DI SINI: Prodi -->Teknologi Rekayasa Perangkat Lunak</p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- ===== KIRI: Data Diri singkat ===== -->
+        <section class="left">
+          <div class="field">
+            <div class="label">Kelas</div>
+            <div class="value"><!-- ISI DATA DI SINI: Kelas -->1E / 2025</div>
+          </div>
+
+          <div class="field">
+            <div class="label">Asal Sekolah</div>
+            <div class="value"><!-- ISI DATA DI SINI: Asal Sekolah -->SMK Negeri 1 Bandar Lampung
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">Kontak</div>
+            <div class="value">
+              <!-- Contoh: email / telepon / LinkedIn -->
+              Yaalya949@gmail.com • +62 85783623251
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== KANAN: Keterangan lebih lengkap ===== -->
+        <section class="right">
+          <div>
+            <h2>Profil Singkat</h2>
+            <p>
+              <!-- Tuliskan 2-3 kalimat tentang dirimu, keahlian, atau tujuan karir -->
+              Saya mahasiswa Prodi Teknologi Rekayasa Perangkat Lunak yang tertarik dalam pengembangan web dan data science.
+              Saat ini fokus belajar HTML, CSS, JavaScript, dan dasar-dasar analisis data.
+            </p>
+          </div>
+
+          <div style="margin-top:14px">
+            <h2>Pengalaman</h2>
+            <ul>
+              <!-- ISI DATA DI SINI: pengalaman (gunakan <li> untuk tiap pengalaman) -->
+              <li>PKL Bestnet Computer
+Membantu instalasi software, perawatan hardware, troubleshooting perangkat, serta pelayanan pelanggan dan penyusunan laporan layanan</li>
+              
+            </ul>
+          </div>
+
+          <div style="margin-top:14px">
+            <h2>Keahlian / Tools</h2>
+            <div>
+              <!-- Beberapa tag singkat -->
+              <span class="badge">HTML</span>
+              <span class="badge">CSS</span>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h2>Proyek Singkat</h2>
+            <ul>
+              <!-- Contoh singkat proyek -->
+              <li>Website portofolio ini — HTML + CSS (Proyek pribadi)</li>
+              <li>Aplikasi catatan sederhana — Python (CLI)</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
